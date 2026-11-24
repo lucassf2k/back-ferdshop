@@ -88,11 +88,12 @@ export interface OrderRepositories {
     status: OrderStatusEnum,
     options: PaginationOptions,
   ): Promise<OrderModel[]>;
-  getOfUserId(id: string, options: PaginationOptions): Promise<OrderModel[]>;
+  getOfUserId(userId: string): Promise<OrderModelWithProducts[]>;
   getBestSellersProductsIds(limit: number): Promise<Array<BestSellerProduct>>;
   updateOrderStatus(id: string, status: OrderStatusEnum): Promise<string>;
   updatePaymentStatus(id: string, status: PaymentStatusEnum): Promise<string>;
   updateDeliveryOption(id: string, status: DeliveryOptionEnum): Promise<string>;
   updatePaymentMethod(id: string, method: PaymentMethodEnum): Promise<string>;
   getAllPhonesOfUsers(): Promise<{ phones: Set<string> }>;
+  getOfCustomerPhone(phone: string): Promise<OrderModelWithProducts[]>;
 }
