@@ -3,6 +3,7 @@ import { DeleteOrderOfIdUseCase } from '../../../../application/use-case/impleme
 import { GetAllOrdersOfUserIdUseCase } from '../../../../application/use-case/implementations/order/get-all-orders-of-user-id-use-case';
 import { GetAllOrdersUseCase } from '../../../../application/use-case/implementations/order/get-all-orders-use-case';
 import { GetOrderOfIdUseCase } from '../../../../application/use-case/implementations/order/get-order-of-id-use-case';
+import { SearchOrdersUseCase } from '../../../../application/use-case/implementations/order/search-orders-use-case';
 import { UndeleteOrderOfIdUseCase } from '../../../../application/use-case/implementations/order/undelete-order-of-id-use-case';
 import { UpdateDeliveryOptionUseCase } from '../../../../application/use-case/implementations/order/update-delivery-option-use-case';
 import { UpdateOrderStatusUseCase } from '../../../../application/use-case/implementations/order/update-order-status-use-case';
@@ -15,6 +16,7 @@ import { DeleteOrderOfIdController } from '../../controllers/order/delete-order-
 import { GetAllOrdersController } from '../../controllers/order/get-all-orders-controller';
 import { GetAllOrdersOfUserIdController } from '../../controllers/order/get-all-orders-of-user-id-controller';
 import { GetOrderOfIdController } from '../../controllers/order/get-order-of-id-controller';
+import { SearchOrdersController } from '../../controllers/order/search-order-controller';
 import { UndeleteOrderOfIdController } from '../../controllers/order/undelete-order-of-id-controller';
 import { UpdateDeliveryOptionController } from '../../controllers/order/update-delivery-option-controller';
 import { UpdateOrderStatusController } from '../../controllers/order/update-order-status-controller';
@@ -70,6 +72,9 @@ const updateDeliveryOptionController = new UpdateDeliveryOptionController(
   updateDeliveryOptionUseCase,
 );
 
+const searchOrderUseCase = new SearchOrdersUseCase(prismaOrderRepositories);
+const searchOrderController = new SearchOrdersController(searchOrderUseCase);
+
 export const orderRouter = new OrderRouter(
   createOrderController,
   getAllOrdersController,
@@ -79,4 +84,5 @@ export const orderRouter = new OrderRouter(
   undeleteOrderOfIdController,
   updateOrderStatusController,
   updateDeliveryOptionController,
+  searchOrderController,
 );

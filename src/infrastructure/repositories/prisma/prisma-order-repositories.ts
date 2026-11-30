@@ -167,26 +167,25 @@ class PrismaOrderRepositories implements OrderRepositories {
     return allOrders.map(orderMapper.toOrderModel);
   }
 
-  async getOfUserId(
-    id: string,
-    option: PaginationOptions,
-  ): Promise<OrderModel[]> {
+  async getOfUserId(userId: string): Promise<OrderModelWithProducts[]> {
     const orders = await prisma.order.findMany({
       where: {
-        userId: id,
+        userId,
         AND: {
           isDeleted: false,
         },
       },
-      skip: option.skip,
-      take: option.take,
       include: {
-        items: true,
+        items: {
+          include: {
+            product: true,
+          },
+        },
         payment: true,
       },
     });
     if (orders.length === 0) return [];
-    return orders.map(orderMapper.toOrderModel);
+    return orders.map(orderMapper.toOrderModelWithProducts);
   }
 
   async getBestSellersProductsIds(
@@ -297,6 +296,27 @@ class PrismaOrderRepositories implements OrderRepositories {
     const phones = new Set<string>();
     for (const order of orders) phones.add(order.order.customerPhone);
     return { phones };
+  }
+
+  async getOfCustomerPhone(phone: string): Promise<OrderModelWithProducts[]> {
+    const orders = await prisma.order.findMany({
+      where: {
+        customerPhone: phone,
+        AND: {
+          isDeleted: false,
+        },
+      },
+      include: {
+        items: {
+          include: {
+            product: true,
+          },
+        },
+        payment: true,
+      },
+    });
+    if (orders.length === 0) return [];
+    return orders.map(orderMapper.toOrderModelWithProducts);
   }
 }
 

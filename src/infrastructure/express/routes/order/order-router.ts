@@ -10,6 +10,7 @@ import { allowRoles, authMiddleware } from '../../middlewares/authentication';
 import { UserRole } from '../../../../domain/enums/user-role';
 import type { UpdateOrderStatusController } from '../../controllers/order/update-order-status-controller';
 import type { UpdateDeliveryOptionController } from '../../controllers/order/update-delivery-option-controller';
+import type { SearchOrdersController } from '../../controllers/order/search-order-controller';
 
 export class OrderRouter {
   readonly router = Router();
@@ -23,6 +24,7 @@ export class OrderRouter {
     private readonly undeleteOrderOfIdController: UndeleteOrderOfIdController,
     private readonly updateOrderStatusController: UpdateOrderStatusController,
     private readonly updateDeliveryOptionController: UpdateDeliveryOptionController,
+    private readonly searchOrderController: SearchOrdersController,
   ) {
     this.run();
   }
@@ -34,6 +36,15 @@ export class OrderRouter {
       allowRoles(UserRole.ADMIN, UserRole.CUSTOMER),
       asyncRouteHandler(async (request, response) => {
         await this.createOrderController.handle(request, response);
+      }),
+    );
+
+    this.router.get(
+      '/search',
+      // authMiddleware,
+      // allowRoles(UserRole.ADMIN, UserRole.CUSTOMER),
+      asyncRouteHandler(async (request, response) => {
+        await this.searchOrderController.handle(request, response);
       }),
     );
 
