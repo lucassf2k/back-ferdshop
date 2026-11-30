@@ -6,15 +6,15 @@ import { HttpResponse } from '../../../../application/response';
 const zodRequestParamsValidation = z.discriminatedUnion('search', [
   z.object({
     search: z.literal('goid'),
-    id: z.string().min(1, 'id must be uuid and required'),
+    id: z.string().min(1, 'order id is required'),
   }),
   z.object({
     search: z.literal('gouid'),
-    userId: z.string().min(1, 'user id must be uuid and required'),
+    userId: z.string().min(1, 'user id is required'),
   }),
   z.object({
     search: z.literal('goph'),
-    phone: z.string().min(1, 'Phone is required'),
+    phone: z.string().min(1, 'phone is required'),
   }),
 ]);
 

@@ -40,6 +40,15 @@ export class OrderRouter {
     );
 
     this.router.get(
+      '/search',
+      // authMiddleware,
+      // allowRoles(UserRole.ADMIN, UserRole.CUSTOMER),
+      asyncRouteHandler(async (request, response) => {
+        await this.searchOrderController.handle(request, response);
+      }),
+    );
+
+    this.router.get(
       '/:id',
       asyncRouteHandler(async (request, response) => {
         await this.getOrderOfIdController.handle(request, response);
@@ -88,15 +97,6 @@ export class OrderRouter {
       allowRoles(UserRole.ADMIN),
       asyncRouteHandler(async (request, response) => {
         await this.updateDeliveryOptionController.handle(request, response);
-      }),
-    );
-
-    this.router.get(
-      '/search',
-      authMiddleware,
-      allowRoles(UserRole.ADMIN, UserRole.CUSTOMER),
-      asyncRouteHandler(async (request, response) => {
-        await this.searchOrderController.handle(request, response);
       }),
     );
 
