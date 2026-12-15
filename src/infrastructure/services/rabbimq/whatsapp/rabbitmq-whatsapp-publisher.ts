@@ -1,8 +1,10 @@
 import type { ConfirmChannel } from 'amqplib';
 import type { WhatsappMessageBroker } from '../../../../domain/message-broker';
 import type { MessageTopic } from '../../../../common/constants/message-topic';
+import { rabbitmqConnection } from '../connection';
+import { rabbitMqConfig } from '../configuration';
 
-export class RabbitMqWhatsappPublisher implements WhatsappMessageBroker {
+class RabbitMqWhatsappPublisher implements WhatsappMessageBroker {
   constructor(
     private readonly channel: ConfirmChannel,
     private readonly exchange: string,
@@ -30,3 +32,8 @@ export class RabbitMqWhatsappPublisher implements WhatsappMessageBroker {
     });
   }
 }
+
+export const rabbitmqWhatsappPublisher = new RabbitMqWhatsappPublisher(
+  rabbitmqConnection.publisherChannel,
+  rabbitMqConfig.exchange.notifications.name,
+);

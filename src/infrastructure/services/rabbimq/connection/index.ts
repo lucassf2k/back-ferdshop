@@ -1,7 +1,7 @@
 import amqp from 'amqplib';
 import { rabbitMqConfig } from '../configuration';
 
-export class RabbitMqConnection {
+class RabbitMqConnection {
   private constructor(
     readonly connection: Awaited<ReturnType<typeof amqp.connect>>,
     readonly publisherChannel: Awaited<
@@ -51,3 +51,5 @@ export class RabbitMqConnection {
     await this.connection.close();
   }
 }
+
+export const rabbitmqConnection = await RabbitMqConnection.create();

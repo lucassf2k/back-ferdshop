@@ -4,7 +4,7 @@ import {
   eitherUtils,
   type Either,
 } from '../../../../common/api-erros/either-error';
-import type { RabbitMqWhatsappPublisher } from '../../../../infrastructure/services/rabbimq/whatsapp/rabbitmq-whatsapp-publisher';
+import type { WhatsappMessageBroker } from '../../../../domain/message-broker';
 import type { OrderRepositories } from '../../../repositories/order-repositories';
 import { HttpResponse } from '../../../response';
 import type { SendWhatsAppToUsersUseCaseProtocol } from '../../protocols/notification/send-whatsapp-to-users';
@@ -13,7 +13,7 @@ export class SendWhatsappToUsersUseCase
   implements SendWhatsAppToUsersUseCaseProtocol.Interface
 {
   constructor(
-    private readonly rabbitMQWhatsappPublisher: RabbitMqWhatsappPublisher,
+    private readonly rabbitMQWhatsappPublisher: WhatsappMessageBroker,
     private readonly orderRepositories: OrderRepositories,
   ) {}
 
