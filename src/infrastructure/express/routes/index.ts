@@ -8,6 +8,7 @@ import { authRouter } from './auth';
 import { organizationRouter } from './organization';
 import { paymentRouter } from './payment';
 import { notificationRouter } from './notificaition';
+import { dashboardRouter } from './dashboard';
 
 const routes = Router();
 routes.use('/auth', authRouter.router);
@@ -19,5 +20,6 @@ routes.use('/orders', orderRouter.router);
 routes.use('/organizations', organizationRouter.router);
 routes.use('/payments', paymentRouter.router);
 routes.use('/notifications', notificationRouter.router);
+routes.use('/dashboard', dashboardRouter.router);
 
 export { routes };

@@ -24,7 +24,7 @@ export class RabbitMqWhatsappConsumer implements WhatsappMessageConsumer {
             message.content.toString(),
           ) as WhatsappMessage;
           console.log('Mensagem recebida:', payload);
-          await this.whatsappApiGateway.send(payload.to, payload.text);
+          // await this.whatsappApiGateway.send(payload.to, payload.text);
           this.channel.ack(message);
         } catch {
           this.channel.nack(message, false, false);
